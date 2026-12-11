@@ -15,7 +15,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  transition: background-color 0.2s ease, backdrop-filter 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 html[data-glassorb-active="1"] body {
@@ -28,12 +28,99 @@ html[data-glassorb-active="1"] body > *:not(#glassorb-backdrop):not(#glassorb-ve
   z-index: 1;
 }
 
-/* Frosted glass transparency for ChatGPT, Gemini, Claude, Grok shells */
+/* Full-bleed frosted glass for ChatGPT, Gemini, Claude, Grok (main + sidebar + headers) */
+html[data-glassorb-active="1"][data-glassorb-dark="1"] {
+  color-scheme: dark !important;
+  --main-surface-primary: transparent !important;
+  --main-surface-secondary: rgba(18, 25, 42, 0.72) !important;
+  --main-surface-tertiary: rgba(25, 34, 56, 0.72) !important;
+  --sidebar-surface-primary: var(--go-side-bg, rgba(11, 16, 28, 0.62)) !important;
+  --sidebar-surface-secondary: rgba(22, 30, 48, 0.68) !important;
+  --sidebar-surface-tertiary: rgba(30, 41, 64, 0.72) !important;
+  --bg-primary: transparent !important;
+  --bg-secondary: rgba(16, 22, 36, 0.68) !important;
+  --bg-elevated-primary: rgba(18, 25, 42, 0.80) !important;
+  --bg-elevated-secondary: var(--go-side-bg, rgba(11, 16, 28, 0.62)) !important;
+  --text-primary: #F1F5F9 !important;
+  --text-secondary: #CBD5E1 !important;
+  --text-tertiary: #94A3B8 !important;
+  --border-light: rgba(255, 255, 255, 0.14) !important;
+  --border-medium: rgba(255, 255, 255, 0.18) !important;
+}
+
+html[data-glassorb-active="1"][data-glassorb-dark="0"] {
+  --main-surface-primary: transparent !important;
+  --main-surface-secondary: rgba(255, 255, 255, 0.78) !important;
+  --sidebar-surface-primary: var(--go-side-bg, rgba(250, 252, 255, 0.68)) !important;
+  --sidebar-surface-secondary: rgba(241, 245, 249, 0.74) !important;
+  --bg-primary: transparent !important;
+  --bg-elevated-primary: rgba(255, 255, 255, 0.82) !important;
+  --bg-elevated-secondary: var(--go-side-bg, rgba(250, 252, 255, 0.68)) !important;
+}
+
 html[data-glassorb-active="1"] main,
 html[data-glassorb-active="1"] [role="main"],
-html[data-glassorb-active="1"] nav,
-html[data-glassorb-active="1"] aside {
+html[data-glassorb-active="1"] [class*="bg-token-main-surface-primary"],
+html[data-glassorb-active="1"] .bg-token-main-surface-primary {
   background-color: transparent !important;
+}
+
+/* Sidebar frosted glass across ChatGPT / Gemini / Claude / Grok */
+html[data-glassorb-active="1"] nav,
+html[data-glassorb-active="1"] aside,
+html[data-glassorb-active="1"] #stage-slideover-sidebar,
+html[data-glassorb-active="1"] [class*="bg-token-sidebar-surface-primary"],
+html[data-glassorb-active="1"] .bg-token-sidebar-surface-primary,
+html[data-glassorb-active="1"] [data-testid="left-sidebar"],
+html[data-glassorb-active="1"] bard-sidenav,
+html[data-glassorb-active="1"] side-navigation-content {
+  background-color: var(--go-side-bg, rgba(11, 16, 28, 0.58)) !important;
+  backdrop-filter: blur(16px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(135%) !important;
+}
+
+html[data-glassorb-active="1"] nav > div,
+html[data-glassorb-active="1"] nav [class*="sticky"],
+html[data-glassorb-active="1"] aside [class*="sticky"] {
+  background-color: transparent !important;
+}
+
+/* Dark wallpaper text & composer readability */
+html[data-glassorb-active="1"][data-glassorb-dark="1"] h1,
+html[data-glassorb-active="1"][data-glassorb-dark="1"] h2,
+html[data-glassorb-active="1"][data-glassorb-dark="1"] h3,
+html[data-glassorb-active="1"][data-glassorb-dark="1"] nav,
+html[data-glassorb-active="1"][data-glassorb-dark="1"] nav a,
+html[data-glassorb-active="1"][data-glassorb-dark="1"] nav button,
+html[data-glassorb-active="1"][data-glassorb-dark="1"] aside,
+html[data-glassorb-active="1"][data-glassorb-dark="1"] aside a,
+html[data-glassorb-active="1"][data-glassorb-dark="1"] main {
+  color: #F1F5F9 !important;
+}
+
+html[data-glassorb-active="1"][data-glassorb-dark="1"] [class*="bg-token-sidebar-surface-primary"] {
+  border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-glassorb-active="1"][data-glassorb-dark="1"] form [class*="bg-token-main-surface-primary"],
+html[data-glassorb-active="1"][data-glassorb-dark="1"] #prompt-textarea,
+html[data-glassorb-active="1"][data-glassorb-dark="1"] [data-testid="composer-background"] {
+  background-color: rgba(18, 26, 44, 0.80) !important;
+  color: #F1F5F9 !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Sidebar 3D Spherical Conversation Orbs */
+.go-sidebar-orb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  vertical-align: middle;
 }
 
 /* Floating 3D Spherical Status Orb */
@@ -159,12 +246,14 @@ html[data-glassorb-active="1"] aside {
   76%, 100% { transform: translateX(13px) scaleX(0.3); opacity: 0; }
 }
 
-.go-state-working .go-orb-wrap { animation: goHalo 1.35s ease-out infinite; }
+.go-state-working .go-orb-wrap,
+.go-sidebar-orb.go-state-working { animation: goHalo 1.35s ease-out infinite; }
 .go-state-working .go-orb-head { animation: goSway 1.05s ease-in-out infinite; }
 .go-state-working .go-orb-eyes { animation: goLook 1.05s ease-in-out infinite; }
 .go-state-working .go-orb-eye { animation: goBlink 1.4s ease-in-out infinite; }
 .go-state-done .go-orb-head { animation: goHop 1.05s ease-in-out infinite; }
-.go-state-attention .go-orb-wrap { animation: goHalo 1.8s ease-out infinite; }
+.go-state-attention .go-orb-wrap,
+.go-sidebar-orb.go-state-attention { animation: goHalo 1.8s ease-out infinite; }
 .go-state-attention .go-orb-eye-l { animation: goOrbitL 1.8s linear infinite; }
 .go-state-attention .go-orb-eye-r { animation: goOrbitR 1.8s linear infinite; }
 .go-state-attention .go-orb-sheen { transform-box: fill-box; transform-origin: center center; animation: goSheen 1.8s linear infinite; }
