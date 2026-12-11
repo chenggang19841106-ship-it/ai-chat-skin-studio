@@ -111,8 +111,23 @@
     );
     document.documentElement.setAttribute('data-glassorb-active', '1');
     document.documentElement.setAttribute('data-glassorb-dark', dark ? '1' : '0');
+    clearSidebarAncestors();
     applyOrb();
     applySidebarOrbs(detectAiState());
+  }
+
+  function clearSidebarAncestors() {
+    document.querySelectorAll('nav, aside, #stage-slideover-sidebar, [data-testid="left-sidebar"]').forEach((bar) => {
+      let p = bar.parentElement;
+      while (p && p !== document.body && p !== document.documentElement) {
+        p.classList.add('go-transparent-ancestor');
+        p = p.parentElement;
+      }
+      // Also clear opaque header wrappers inside the sidebar
+      bar.querySelectorAll('header, [id*="sidebar-header"], [class*="bg-token-sidebar"]').forEach((el) => {
+        el.style.setProperty('background-color', 'transparent', 'important');
+      });
+    });
   }
 
   function detectAiState() {
@@ -229,6 +244,7 @@
         if (lbl) lbl.textContent = '就绪';
       }
     }
+    if (cfg.enabled && cfg.theme !== 'off') clearSidebarAncestors();
     applySidebarOrbs(effective);
   }
 
