@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GlassOrb AI Skins</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="head">
+    <div class="brand">
+      <img src="icons/icon-48.png" width="20" height="20" alt="GlassOrb" />
+      <span>GlassOrb AI Skins</span>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="toggle-enabled" />
+      <span>启用皮肤</span>
+    </label>
+  </header>
+
+  <div class="sub">适配 ChatGPT · Gemini · Claude · Grok 网页版</div>
+
+  <div class="grid" id="wp-grid"></div>
+
+  <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" hidden />
+  <button type="button" class="upload-btn" id="upload-btn">📁 上传本地图片设为专属皮肤</button>
+
+  <section class="controls">
+    <div class="row">
+      <span class="lbl">背景模糊度</span>
+      <input type="range" id="blur-range" min="0" max="18" step="1" />
+      <span class="val" id="blur-val">3px</span>
+    </div>
+    <div class="row">
+      <span class="lbl">护眼遮罩度</span>
+      <input type="range" id="op-range" min="20" max="90" step="1" />
+      <span class="val" id="op-val">68%</span>
+    </div>
+    <div class="row">
+      <span class="lbl">遮罩色调</span>
+      <div class="pills" id="mode-pills">
+        <button type="button" data-m="auto">自动</button>
+        <button type="button" data-m="light">浅色</button>
+        <button type="button" data-m="dark">深色</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl">3D 状态球</span>
+      <label class="switch" style="margin-left:auto">
+        <input type="checkbox" id="toggle-orb" />
+        <span>显示右下角 3D 球</span>
+      </label>
+    </div>
+  </section>
+
+  <footer class="foot">100% 本地运行 · 零数据收集 · MIT 开源</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

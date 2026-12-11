@@ -1,0 +1,170 @@
+#glassorb-backdrop {
+  position: fixed;
+  inset: -28px;
+  z-index: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  transform: scale(1.05);
+  transition: filter 0.16s ease, opacity 0.25s ease;
+}
+
+#glassorb-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: background-color 0.2s ease, backdrop-filter 0.2s ease;
+}
+
+html[data-glassorb-active="1"] body {
+  background: transparent !important;
+  position: relative;
+}
+
+html[data-glassorb-active="1"] body > *:not(#glassorb-backdrop):not(#glassorb-veil):not(#glassorb-widget):not(#glassorb-shared-defs) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Frosted glass transparency for ChatGPT, Gemini, Claude, Grok shells */
+html[data-glassorb-active="1"] main,
+html[data-glassorb-active="1"] [role="main"],
+html[data-glassorb-active="1"] nav,
+html[data-glassorb-active="1"] aside {
+  background-color: transparent !important;
+}
+
+/* Floating 3D Spherical Status Orb */
+#glassorb-widget {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 2147483640;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.18);
+  transition: transform 0.18s ease, opacity 0.2s ease;
+}
+
+#glassorb-widget:hover {
+  transform: translateY(-2px);
+}
+
+#glassorb-widget[data-mode="dark"] {
+  background: rgba(16, 22, 36, 0.78);
+  color: #f1f5f9;
+}
+
+#glassorb-widget[data-mode="light"] {
+  background: rgba(255, 255, 255, 0.84);
+  color: #111827;
+}
+
+.go-orb-wrap {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.go-orb-svg {
+  display: block;
+  overflow: visible;
+}
+
+.go-orb-head {
+  transform-box: fill-box;
+  transform-origin: center 65%;
+}
+
+.go-orb-eye {
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+@keyframes goHalo {
+  0% { box-shadow: 0 0 0 0 currentColor; }
+  70% { box-shadow: 0 0 0 6px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@keyframes goSway {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  25% { transform: translate(-1.8px, -1.2px) rotate(-24deg) scale(1.07); }
+  50% { transform: translate(0, 0.5px) rotate(0deg) scale(1); }
+  75% { transform: translate(1.8px, -1.2px) rotate(24deg) scale(1.07); }
+}
+
+@keyframes goLook {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2.6px, -0.5px); }
+  75% { transform: translate(2.6px, -0.5px); }
+}
+
+@keyframes goBlink {
+  0%, 34%, 52%, 100% { transform: scaleY(1); }
+  40%, 46% { transform: scaleY(0.06); }
+  56% { transform: scaleY(1.12); }
+}
+
+@keyframes goHop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  14% { transform: translateY(1.2px) scale(1.08, 0.90); }
+  38% { transform: translateY(-6.2px) scale(0.96, 1.06); }
+  60% { transform: translateY(0.8px) scale(1.06, 0.93); }
+  78% { transform: translateY(-3.4px) scale(0.98, 1.03); }
+}
+
+@keyframes goOrbitL {
+  0% { transform: translateX(0) scaleX(0.94); opacity: 1; }
+  12% { transform: translateX(6.9px) scaleX(0.92); opacity: 1; }
+  22% { transform: translateX(11px) scaleX(0.46); opacity: 0.95; }
+  30%, 31% { transform: translateX(12.4px) scaleX(0.05); opacity: 0; }
+  78% { transform: translateX(-6px) scaleX(0.05); opacity: 0; }
+  82% { transform: translateX(-5.7px) scaleX(0.24); opacity: 0.9; }
+  91% { transform: translateX(-3.6px) scaleX(0.68); opacity: 1; }
+  100% { transform: translateX(0) scaleX(0.94); opacity: 1; }
+}
+
+@keyframes goOrbitR {
+  0% { transform: translateX(0) scaleX(0.94); opacity: 1; }
+  11% { transform: translateX(4.4px) scaleX(0.50); opacity: 0.95; }
+  19%, 20% { transform: translateX(5.9px) scaleX(0.05); opacity: 0; }
+  67% { transform: translateX(-12.5px) scaleX(0.05); opacity: 0; }
+  71% { transform: translateX(-12.2px) scaleX(0.24); opacity: 0.9; }
+  82% { transform: translateX(-9.2px) scaleX(0.76); opacity: 1; }
+  92% { transform: translateX(-4.4px) scaleX(0.99); opacity: 1; }
+  100% { transform: translateX(0) scaleX(0.94); opacity: 1; }
+}
+
+@keyframes goSheen {
+  0%, 24% { transform: translateX(-12px) scaleX(0.4); opacity: 0; }
+  40% { transform: translateX(-5px) scaleX(0.9); opacity: 0.22; }
+  52% { transform: translateX(2px) scaleX(1.1); opacity: 0.28; }
+  68% { transform: translateX(10px) scaleX(0.5); opacity: 0.10; }
+  76%, 100% { transform: translateX(13px) scaleX(0.3); opacity: 0; }
+}
+
+.go-state-working .go-orb-wrap { animation: goHalo 1.35s ease-out infinite; }
+.go-state-working .go-orb-head { animation: goSway 1.05s ease-in-out infinite; }
+.go-state-working .go-orb-eyes { animation: goLook 1.05s ease-in-out infinite; }
+.go-state-working .go-orb-eye { animation: goBlink 1.4s ease-in-out infinite; }
+.go-state-done .go-orb-head { animation: goHop 1.05s ease-in-out infinite; }
+.go-state-attention .go-orb-wrap { animation: goHalo 1.8s ease-out infinite; }
+.go-state-attention .go-orb-eye-l { animation: goOrbitL 1.8s linear infinite; }
+.go-state-attention .go-orb-eye-r { animation: goOrbitR 1.8s linear infinite; }
+.go-state-attention .go-orb-sheen { transform-box: fill-box; transform-origin: center center; animation: goSheen 1.8s linear infinite; }
